@@ -36,17 +36,22 @@ document.getElementById('pw').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') unlock();
 });
 
-// ---------- Open / Close the Book ----------
-document.getElementById('open-book-btn').addEventListener('click', () => {
+// ---------- Open / Close the Book (tap the book cover itself — no button) ----------
+function openBook() {
     coverScreen.classList.add('hidden');
     book.classList.remove('hidden');
     showPage(1);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
+}
+const bookCover = document.getElementById('book-cover');
+bookCover.addEventListener('click', openBook);
+bookCover.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBook(); }
 });
 document.getElementById('close-book-btn').addEventListener('click', () => {
     book.classList.add('hidden');
     coverScreen.classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
 });
 
 // ---------- Page Navigation ----------
@@ -69,7 +74,7 @@ function showPage(n) {
     pageCount.textContent = `صفحة ${current} من ${pages.length}`;
     prevBtn.disabled = current === 1;
     nextBtn.disabled = current === pages.length;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
 }
 prevBtn.addEventListener('click', () => showPage(current - 1));
 nextBtn.addEventListener('click', () => showPage(current + 1));

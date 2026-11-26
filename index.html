@@ -24,6 +24,7 @@
 
     <!-- ===== Music ===== -->
     <audio id="audio" loop preload="none">
+        <source src="https://img.pag3.pro/f/bv21gerd.mp3" type="audio/mpeg">
         <source src="https://c.top4top.io/m_3775q6dr31.mp3" type="audio/mpeg">
     </audio>
 
@@ -33,7 +34,7 @@
             <button id="song-close" aria-label="إغلاق المشغل" title="إغلاق">✖</button>
             <div class="player-head">
                 <span class="player-disc" aria-hidden="true">🎵</span>
-                <span class="player-title">Youssef &amp; Jana — أنتِ كُل حياتي ❤️</span>
+                <span class="player-title">Youssef &amp; Jana — أحلى قرار ❤️</span>
             </div>
             <div class="player-meta">
                 <span id="t-cur">0:00</span>
@@ -52,7 +53,7 @@
     <!-- ===== Book Cover ===== -->
     <div id="cover-screen" class="hidden">
         <p class="cover-top">✦ A journey through our moments, memories, and endless love ✦</p>
-        <div class="book-cover">
+        <div class="book-cover" id="book-cover" role="button" tabindex="0" title="اضغط لفتح الكتاب">
             <div class="cover-frame">
                 <p class="cover-heart">♥</p>
                 <p class="cover-kicker">— The Book of Memories —</p>
@@ -61,8 +62,7 @@
                 <p class="cover-since">Since 10.11.2025</p>
             </div>
         </div>
-        <button class="btn btn-gold" id="open-book-btn">📖 افتح الكتاب</button>
-        <p class="cover-hint">اضغط على الزر وابدأ الرحلة ✨</p>
+        <p class="cover-hint">اضغط على الكتاب وابدأ الرحلة ✨</p>
     </div>
 
     <!-- ===== Book Pages ===== -->
