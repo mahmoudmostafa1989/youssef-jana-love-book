@@ -261,8 +261,68 @@ b { color: var(--gold-soft); }
 .heart { position: fixed; bottom: -40px; pointer-events: none; z-index: 9999; animation: rise linear forwards; }
 @keyframes rise { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-110vh); opacity: 0; } }
 
-@media (max-width: 420px) {
-    .counter { grid-template-columns: repeat(3, 1fr); }
-    .cover-title { font-size: 2.2rem; }
+@media (max-width: 600px) {
+    /* Phone-first sizing */
+    body { font-size: 15px; }
+    img, video { max-width: 100%; }
+
+    .lock-container { width: 92%; padding: 28px 20px; border-radius: 20px; }
+    .lock-title { font-size: 1.65rem; }
+    .lock-sub { font-size: 1.35rem; }
+    .lock-input { font-size: 1rem; padding: 12px; }
+    .btn { padding: 12px 26px; min-height: 46px; }
+
+    #cover-screen { padding: 22px 12px 90px; }
+    .cover-top { font-size: .78rem; line-height: 1.9; }
+    .book-cover { width: min(92vw, 340px); box-shadow: -10px 0 0 -4px #5c0810, -10px 0 0 -2px var(--gold), var(--shadow); }
+    .cover-frame { padding: 22px 12px; margin: 14px; width: calc(100% - 28px); }
+    .cover-title { font-size: 2.1rem; }
+    .cover-names { font-size: 1.8rem; }
+    .btn-gold { width: min(92vw, 340px); }
+
+    #book { width: 100%; padding: 12px 10px 210px; }
+    .book-header { flex-wrap: wrap; gap: 8px; }
+    .page { padding: 20px 13px 26px; border-radius: 14px; margin-top: 14px; }
+    .page h2 { font-size: 1.5rem; }
+    .lead { font-size: .98rem; }
+
+    .counter { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .cell { padding: 9px 2px; border-radius: 11px; }
+    .cell span { font-size: 1.25rem; }
+    .cell small { font-size: .72rem; }
+
+    .poem-block { font-size: 1.12rem; line-height: 2; }
+    .gallery { gap: 9px; }
+    .gallery img { min-height: 118px; }
+    .gallery figcaption { font-size: .75rem; padding: 6px 4px; }
+    .video-grid { gap: 9px; }
+    .video-box { padding: 15px 6px; }
+    .video-box i { font-size: 1.6rem; }
+
+    .milestones li { padding: 11px; gap: 10px; }
+    .big-quote { font-size: 1.15rem; }
+    .quote-item, .letter-paper, .forever-letter { font-size: 1.05rem; }
+    .letter-paper, .forever-letter { padding: 20px 15px; }
+
+    .envelope { width: min(280px, 82vw); height: 184px; }
+
+    /* Player + nav stacked safely above the phone's bottom edge */
+    #player-ui { bottom: 78px; width: 94%; padding: 10px 12px; border-radius: 16px; }
+    .player-title { font-size: .68rem; }
+    .book-nav {
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        width: 96%; padding: 8px 10px; gap: 6px;
+    }
+    .nav-btn { padding: 10px 13px; min-height: 44px; font-size: .9rem; }
     .page-count { display: none; }
+    .dots i { width: 8px; height: 8px; }
+}
+
+@media (max-width: 360px) {
+    .cover-title { font-size: 1.85rem; }
+    .counter { grid-template-columns: repeat(2, 1fr); }
+    .gallery { grid-template-columns: 1fr; }
+    .gallery img { min-height: 170px; }
+    .dots { display: none; }
+    .book-nav { justify-content: space-between; }
 }
