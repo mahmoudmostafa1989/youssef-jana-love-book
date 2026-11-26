@@ -123,8 +123,16 @@ audio.addEventListener('timeupdate', () => {
     }
     document.getElementById('t-cur').textContent = fmt(audio.currentTime);
 });
-audio.addEventListener('play', () => { playBtn.textContent = '⏸️'; });
-audio.addEventListener('pause', () => { playBtn.textContent = '▶️'; });
+audio.addEventListener('play', () => { playBtn.textContent = '⏸️'; playerUi.classList.add('playing'); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶️'; playerUi.classList.remove('playing'); });
+
+// Minimize / expand the player
+const collapseBtn = document.getElementById('collapse-btn');
+collapseBtn.addEventListener('click', () => {
+    const mini = playerUi.classList.toggle('mini');
+    collapseBtn.textContent = mini ? '➕' : '➖';
+    collapseBtn.title = mini ? 'تكبير المشغل' : 'تصغير المشغل';
+});
 
 // ---------- Videos ----------
 const overlay = document.getElementById('overlay');
