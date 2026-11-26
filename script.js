@@ -11,7 +11,8 @@ const START_DATE = new Date('2025-11-10T00:00:00'); // 10 / 11 / 2025
 const lockScreen = document.getElementById('lock-screen');
 const coverScreen = document.getElementById('cover-screen');
 const book = document.getElementById('book');
-const playerUi = document.getElementById('player-ui');
+const songPopup = document.getElementById('song-popup');
+const songCard = document.getElementById('song-card');
 const audio = document.getElementById('audio');
 const playBtn = document.getElementById('p-btn');
 
@@ -24,7 +25,6 @@ function unlock() {
         lockScreen.classList.add('fade');
         setTimeout(() => lockScreen.remove(), 850);
         coverScreen.classList.remove('hidden');
-        playerUi.classList.add('show');
         audio.play().catch(() => {});
         startHearts();
     } else {
@@ -113,7 +113,11 @@ function togglePlay() {
     else { audio.pause(); playBtn.textContent = '▶️'; }
 }
 playBtn.addEventListener('click', togglePlay);
-document.getElementById('music-toggle').addEventListener('click', togglePlay);
+
+// Song popup: the «الأغنية» button opens it; ✖ or tapping outside closes it — the music keeps playing
+document.getElementById('music-toggle').addEventListener('click', () => songPopup.classList.add('open'));
+document.getElementById('song-close').addEventListener('click', () => songPopup.classList.remove('open'));
+songPopup.addEventListener('click', (e) => { if (e.target === songPopup) songPopup.classList.remove('open'); });
 document.getElementById('back-btn').addEventListener('click', () => { audio.currentTime -= 10; });
 document.getElementById('fwd-btn').addEventListener('click', () => { audio.currentTime += 10; });
 audio.addEventListener('timeupdate', () => {
@@ -123,16 +127,8 @@ audio.addEventListener('timeupdate', () => {
     }
     document.getElementById('t-cur').textContent = fmt(audio.currentTime);
 });
-audio.addEventListener('play', () => { playBtn.textContent = '⏸️'; playerUi.classList.add('playing'); });
-audio.addEventListener('pause', () => { playBtn.textContent = '▶️'; playerUi.classList.remove('playing'); });
-
-// Minimize / expand the player
-const collapseBtn = document.getElementById('collapse-btn');
-collapseBtn.addEventListener('click', () => {
-    const mini = playerUi.classList.toggle('mini');
-    collapseBtn.textContent = mini ? '➕' : '➖';
-    collapseBtn.title = mini ? 'تكبير المشغل' : 'تصغير المشغل';
-});
+audio.addEventListener('play', () => { playBtn.textContent = '⏸️'; songCard.classList.add('playing'); });
+audio.addEventListener('pause', () => { playBtn.textContent = '▶️'; songCard.classList.remove('playing'); });
 
 // ---------- Videos ----------
 const overlay = document.getElementById('overlay');

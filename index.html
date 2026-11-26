@@ -27,22 +27,23 @@
         <source src="https://c.top4top.io/m_3775q6dr31.mp3" type="audio/mpeg">
     </audio>
 
-    <div id="player-ui">
-        <div class="player-head">
-            <span class="player-disc" aria-hidden="true">🎵</span>
-            <span class="player-title">Youssef &amp; Jana — أنتِ كُل حياتي ❤️</span>
-            <button id="p-btn" aria-label="تشغيل / إيقاف">⏸️</button>
-            <button id="collapse-btn" aria-label="تصغير / تكبير المشغل" title="تصغير / تكبير">➖</button>
-        </div>
-        <div class="player-body">
+    <!-- Song player popup: hidden until the «الأغنية» button is pressed -->
+    <div id="song-popup" role="dialog" aria-label="مشغل الأغنية">
+        <div class="song-card" id="song-card">
+            <button id="song-close" aria-label="إغلاق المشغل" title="إغلاق">✖</button>
+            <div class="player-head">
+                <span class="player-disc" aria-hidden="true">🎵</span>
+                <span class="player-title">Youssef &amp; Jana — أنتِ كُل حياتي ❤️</span>
+            </div>
             <div class="player-meta">
                 <span id="t-cur">0:00</span>
-                <span class="player-state">الأغنية شغالة 🎶</span>
+                <span class="player-state">الأغنية 🎶</span>
                 <span id="t-dur">0:00</span>
             </div>
             <div class="prog-bg"><div id="prog-bar"></div></div>
             <div class="player-controls">
                 <button id="back-btn" aria-label="رجوع 10 ثواني">⏪ <small>10</small></button>
+                <button id="p-btn" aria-label="تشغيل / إيقاف">⏸️</button>
                 <button id="fwd-btn" aria-label="تقديم 10 ثواني"><small>10</small> ⏩</button>
             </div>
         </div>
