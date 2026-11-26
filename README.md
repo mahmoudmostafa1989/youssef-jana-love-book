@@ -1,6 +1,6 @@
-# ❤️ Youssef & Jana — Our Love Story
+# ❤️ Youssef & Gana — Our Love Story
 
-A romantic **Book of Memories** web page for **Youssef & Jana**.
+A romantic **Book of Memories** web page for **Youssef & Gana**.
 
 - 📅 **Since:** 10.11.2025
 - 🔒 **Password:** `MY#LOVE`

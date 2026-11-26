@@ -1,5 +1,5 @@
 /* ============================================================
-   Youssef & Jana — Our Love Story
+   Youssef & Gana — Our Love Story
    Lock screen · Book navigation · Live counter · Music · Videos
    ============================================================ */
 
