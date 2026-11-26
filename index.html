@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Youssef &amp; Jana — Our Love Story ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== Lock Screen ===== -->
+    <div id="lock-screen">
+        <div class="lock-container">
+            <div class="lock-heart">❤️</div>
+            <h2 class="lock-title">Youssef <span>&amp;</span> Jana</h2>
+            <p class="lock-sub">Our Love Story</p>
+            <input type="password" id="pw" class="lock-input" placeholder="كلمة السر (MY#LOVE)" autocomplete="off">
+            <button class="btn" id="unlock-btn">دخول ❤️</button>
+            <p class="lock-error" id="lock-error"></p>
+        </div>
+    </div>
+
+    <!-- ===== Music ===== -->
+    <audio id="audio" loop preload="none">
+        <source src="https://c.top4top.io/m_3775q6dr31.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="player-ui">
+        <div class="player-meta">
+            <span id="t-cur">0:00</span>
+            <span class="player-title">Youssef &amp; Jana — أنتِ كُل حياتي ❤️</span>
+            <span id="t-dur">0:00</span>
+        </div>
+        <div class="prog-bg"><div id="prog-bar"></div></div>
+        <div class="player-controls">
+            <button id="back-btn" aria-label="رجوع 10 ثواني">⏪</button>
+            <button id="p-btn" aria-label="تشغيل / إيقاف">⏸️</button>
+            <button id="fwd-btn" aria-label="تقديم 10 ثواني">⏩</button>
+        </div>
+    </div>
+
+    <!-- ===== Book Cover ===== -->
+    <div id="cover-screen" class="hidden">
+        <p class="cover-top">✦ A journey through our moments, memories, and endless love ✦</p>
+        <div class="book-cover">
+            <div class="cover-frame">
+                <p class="cover-heart">♥</p>
+                <p class="cover-kicker">— The Book of Memories —</p>
+                <h1 class="cover-title">Our Love<br>Story</h1>
+                <p class="cover-names">Youssef &amp; Jana</p>
+                <p class="cover-since">Since 10.11.2025</p>
+            </div>
+        </div>
+        <button class="btn btn-gold" id="open-book-btn">📖 افتح الكتاب</button>
+        <p class="cover-hint">اضغط على الزر وابدأ الرحلة ✨</p>
+    </div>
+
+    <!-- ===== Book Pages ===== -->
+    <main id="book" class="hidden">
+        <header class="book-header">
+            <p class="book-brand">📖 Our Love Story — <span>Youssef &amp; Jana</span></p>
+            <button class="music-toggle" id="music-toggle">🎵 الأغنية</button>
+        </header>
+
+        <!-- Page 1 : The Beginning -->
+        <section class="page active" data-page="1">
+            <p class="page-label">— Page One —</p>
+            <h2>💖 بداية الحكاية</h2>
+            <p class="lead">في يوم <b>10 / 11 / 2025</b> بدأت أجمل حكاية في حياتي.. حكاية <b>Youssef &amp; Jana</b>.</p>
+            <div class="counter" id="counter">
+                <div class="cell"><span id="c-years">0</span><small>سنة</small></div>
+                <div class="cell"><span id="c-months">0</span><small>شهر</small></div>
+                <div class="cell"><span id="c-days">0</span><small>يوم</small></div>
+                <div class="cell"><span id="c-hours">0</span><small>ساعة</small></div>
+                <div class="cell"><span id="c-mins">0</span><small>دقيقة</small></div>
+                <div class="cell"><span id="c-secs">0</span><small>ثانية</small></div>
+            </div>
+            <p class="since-line">⏳ بقالنا مع بعض من <b>10.11.2025</b> .. ولسه الحكاية بتتحكي ❤️</p>
+            <div class="poem-block">
+                <p>عيونك زي ليل هادي.. بيسرق مني تفكيري</p>
+                <p>ونظرة منها بتكفي.. تغيّر حالي ومصيري</p>
+                <p>وبسمتك لما تترسم.. كأن الصبح لسه بيبتدي</p>
+                <p>تنسيني الوجع والهم.. وتنوّر عمري وايدي</p>
+                <p>يا أغلى من الهوا والروح.. يا Jana اللي منوّرني</p>
+                <p>يداوي فيا كل جروح.. وحبك هو اللي صبرني</p>
+                <p>وعد عليا طول العمر.. هفضل جنبك وأصونك</p>
+                <p>نعدي سوا كل المر.. وعيني تعشق عيونك</p>
+            </div>
+        </section>
+
+        <!-- Page 2 : Gallery -->
+        <section class="page" data-page="2">
+            <p class="page-label">— Page Two —</p>
+            <h2>📸 معرض الذكريات</h2>
+            <p class="lead">كل صورة هنا حكاية.. وكل حكاية بتقول بحبك.</p>
+            <div class="gallery">
+                <figure><img src="https://a.top4top.io/p_377537hit1.jpg" alt="ذكرى 1" loading="lazy"><figcaption>أول نظرة.. وأول دقة قلب ❤️</figcaption></figure>
+                <figure><img src="https://b.top4top.io/p_3775oftzx1.jpg" alt="ذكرى 2" loading="lazy"><figcaption>ضحكتك هي سر سعادتي ✨</figcaption></figure>
+                <figure><img src="https://d.top4top.io/p_3775hl1es1.jpg" alt="ذكرى 3" loading="lazy"><figcaption>معاكي الدنيا بتبقى أجمل 🌸</figcaption></figure>
+                <figure><img src="https://c.top4top.io/p_377555y3k1.jpg" alt="ذكرى 4" loading="lazy"><figcaption>كل لحظة معاكي عيد 🎀</figcaption></figure>
+                <figure><img src="https://j.top4top.io/p_3777g57ll1.jpg" alt="ذكرى 5" loading="lazy"><figcaption>عيونك وطني وملاذي 💖</figcaption></figure>
+                <figure><img src="https://l.top4top.io/p_3775spcqj1.jpg" alt="ذكرى 6" loading="lazy"><figcaption>وجودك جنبي بيطمني 🤍</figcaption></figure>
+                <figure><img src="https://g.top4top.io/p_37759a39m1.jpg" alt="ذكرى 7" loading="lazy"><figcaption>أحلى صدفة في عمري كله ⭐</figcaption></figure>
+                <figure><img src="https://h.top4top.io/p_3775yi6e01.jpg" alt="ذكرى 8" loading="lazy"><figcaption>لآخر العمر.. سوا 👑</figcaption></figure>
+            </div>
+            <h3 class="sub-title">🎬 فيديوهاتنا</h3>
+            <div class="video-grid">
+                <button class="video-box" data-video="https://g.top4top.io/m_3775ly43m1.mp4"><i>🌸</i><span>فيديو 1</span></button>
+                <button class="video-box" data-video="https://h.top4top.io/m_3775renpx1.mp4"><i>✨</i><span>فيديو 2</span></button>
+                <button class="video-box" data-video="https://i.top4top.io/m_3775oti4g1.mp4"><i>⭐</i><span>فيديو 3</span></button>
+                <button class="video-box" data-video="https://j.top4top.io/m_3775bljte1.mp4"><i>🎀</i><span>فيديو 4</span></button>
+                <button class="video-box full-width" data-video="https://d.top4top.io/m_3755imkws1.mp4"><i>👑</i><span>الفيديو الرئيسي ❤️</span></button>
+            </div>
+        </section>
+
+        <!-- Page 3 : Milestones -->
+        <section class="page" data-page="3">
+            <p class="page-label">— Page Three —</p>
+            <h2>🌹 محطات في حكايتنا</h2>
+            <ol class="milestones">
+                <li><span class="dot">1</span><div><b>أول يوم — 10.11.2025</b><p>اليوم اللي قلبي اختارك فيه من بين كل الناس.</p></div></li>
+                <li><span class="dot">2</span><div><b>أول ضحكة سوا</b><p>من يومها وأنا عارف إن ضحكتك هي بيتي.</p></div></li>
+                <li><span class="dot">3</span><div><b>كل يوم بعد كده</b><p>كل يوم بيعدي بيأكدلي إنك أجمل قدر.</p></div></li>
+            </ol>
+            <blockquote class="big-quote">"You are my today and all of my tomorrows."</blockquote>
+            <div class="quote-item">وما كنت ممن يدخل العشق قلبه.. ولكن من يبصر جفونك يعشقُ 👀</div>
+            <div class="quote-item">"لا تفكري حالك مثل كل البنات.. انتي عيونك تسواهن" 💎</div>
+        </section>
+
+        <!-- Page 4 : Letter -->
+        <section class="page" data-page="4">
+            <p class="page-label">— Page Four —</p>
+            <h2>💌 رسالة من القلب</h2>
+            <div class="letter-paper">
+                <p>إلى <b>Jana</b>..</p>
+                <p>يراك أحداً كما رأيتك أنا.. رأيتك بروحي فأدمنتك.. رأيتك بعيني فعشقتك.. رأيتك بقلبي فأحببتك 💖</p>
+                <p>أعشقك بعقل مجنون وأحبك بقلب لا يعرف يخون.. 😘</p>
+                <p>شكراً إنك في حياتي، وشكراً لكل لحظة حلوة عشناها ولسه هنعيشها سوا.</p>
+                <p class="sign">— Youssef ❤️</p>
+            </div>
+        </section>
+
+        <!-- Page 5 : The Final Surprise -->
+        <section class="page" data-page="5">
+            <p class="page-label">— Page Five —</p>
+            <h2>🎁 المفاجأة الأخيرة</h2>
+            <p class="lead">في رسالة مستنياكي من زمان.. دوسي على الظرف وافتحيها 👇</p>
+            <div class="envelope" id="envelope" role="button" aria-label="افتح الظرف">
+                <div class="env-back"></div>
+                <div class="env-letter">💌</div>
+                <div class="env-front"></div>
+                <div class="env-flap"></div>
+                <p class="env-open-text">💌 اضغط هنا للفتح</p>
+            </div>
+            <div class="forever-letter hidden" id="forever-letter">
+                <h3>💖 Forever Letter</h3>
+                <p>Jana..</p>
+                <p>من أول يوم، 10 نوفمبر 2025، وحياتي بقت ليها معنى تاني. انتي مش بس حبيبتي، انتي صاحبي وبيتي وأماني وكل دنيتي.</p>
+                <p>بوعدك إني هفضل جنبك في الحلوة والمرة، وإن حكايتنا هتفضل تكبر كل يوم، لحد ما نشيب سوا ونحكيها لأحفادنا.</p>
+                <p>بحبك النهاردة، وبحبك بكرة، وبحبك لآخر نفس فيا.</p>
+                <p class="sign">Forever yours — Youssef ❤️</p>
+                <p class="forever-names">Youssef &amp; Jana — Since 10.11.2025</p>
+            </div>
+            <button class="btn btn-gold hidden" id="close-book-btn">🔒 إغلاق الكتاب</button>
+        </section>
+
+        <!-- Book Navigation -->
+        <nav class="book-nav">
+            <button class="nav-btn" id="prev-btn">→ السابق</button>
+            <div class="dots" id="dots"></div>
+            <span class="page-count" id="page-count">صفحة 1 من 5</span>
+            <button class="nav-btn" id="next-btn">التالي ←</button>
+        </nav>
+    </main>
+
+    <!-- ===== Video Overlay ===== -->
+    <div id="overlay">
+        <video id="v-play" controls playsinline></video>
+        <button class="btn" id="v-close">إغلاق ✖️</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
