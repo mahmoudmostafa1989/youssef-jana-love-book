@@ -74,14 +74,24 @@ function showPage(n) {
 prevBtn.addEventListener('click', () => showPage(current - 1));
 nextBtn.addEventListener('click', () => showPage(current + 1));
 
-// Touch swipe (RTL: swipe left = previous visual direction)
+// Touch swipe — ONLY for clearly horizontal swipes.
+// A mostly-vertical gesture is page scrolling and must never flip the page
+// or snap the scroll back to the top.
 let touchX = null;
-document.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+let touchY = null;
+document.addEventListener('touchstart', (e) => {
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+}, { passive: true });
 document.addEventListener('touchend', (e) => {
     if (touchX === null || book.classList.contains('hidden')) return;
     const dx = e.changedTouches[0].clientX - touchX;
-    if (Math.abs(dx) > 60) showPage(current + (dx < 0 ? -1 : 1));
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+        showPage(current + (dx < 0 ? -1 : 1));
+    }
     touchX = null;
+    touchY = null;
 }, { passive: true });
 
 // ---------- Live Counter (since 10.11.2025) ----------
